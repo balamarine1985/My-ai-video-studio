@@ -1,0 +1,6 @@
+{
+  "name": "My AI Video Studio",
+  "description": "Mobile-first AI Text-to-Video Generator prototype supporting Tamil and English prompts, aspect ratio controls, live status tracking, MP4 preview downloads, and video history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #080a12;
+  --color-surface: #101423;
+  --color-surface-raised: #171c30;
+  --color-line: rgba(148, 163, 184, 0.14);
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #7c3aed;
+}
+
+@layer base {
+  html {
+    background-color: #080a12;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 75% 45% at 15% -5%, rgba(59, 130, 246, 0.14), transparent 65%),
+      radial-gradient(ellipse 65% 45% at 85% 0%, rgba(124, 58, 237, 0.14), transparent 65%),
+      #080a12;
+    overflow-x: hidden;
+  }
+}
+
+.studio-gradient-btn {
+  background-image: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+  box-shadow: 0 10px 28px -8px rgba(59, 130, 246, 0.45);
+}
+
+.studio-gradient-btn:hover:not(:disabled) {
+  background-image: linear-gradient(135deg, #3b82f6 0%, #7c3aed 100%);
+}
+
+.studio-progress-fill {
+  background-image: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.main-bottom-pad {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .main-bottom-pad {
+    padding-bottom: 3rem;
+  }
+}
+
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes studio-pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-studio-spin {
+  animation: studio-spin 1.15s linear infinite;
+}
+
+.animate-studio-pulse {
+  animation: studio-pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-studio-spin,
+  .animate-studio-pulse {
+    animation: none;
+  }
+}
+
+/* Subtle horizontal scrollbar hiding for sample chips on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
